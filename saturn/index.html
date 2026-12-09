@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#31547d">
 <meta name="description" content="Predict, splash, and explore Saturn’s rings in the Giant Bathtub.">
 <title>Could a Planet Float? · Garment Arcade</title>
-<link rel="stylesheet" href="style.css?v=3">
-<script src="game.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="game.js?v=4" defer></script>
 </head>
 <body>
 <main id="gate" class="gate">
@@ -17,7 +17,12 @@
 </main>
 <main id="game" class="cabinet" hidden>
   <div class="screen">
-    <header><span class="brand">✦ GARMENT ARCADE</span><span id="tested" hidden></span><button id="full" aria-label="Enter fullscreen" hidden>⛶</button></header>
+    <header>
+      <button id="shelf-menu" type="button" hidden>Object shelf</button>
+      <span id="game-brand" class="brand">✦ GARMENT ARCADE</span>
+      <span id="tested" hidden></span>
+      <button id="full" aria-label="Enter fullscreen" hidden>⛶</button>
+    </header>
     <canvas id="scene" width="320" height="180" aria-hidden="true"></canvas>
     <section class="panel" aria-label="Giant Bathtub">
       <p id="stage" class="stage">THE GIANT BATHTUB</p>

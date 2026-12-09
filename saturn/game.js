@@ -19,6 +19,7 @@ let round = 0;
 const tested = new Set();
 let pendingGuess = null;
 let dragStart = null;
+let throwFrame = null;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function rect(x,y,w,h,color) {
@@ -150,7 +151,13 @@ function panel(stage,title,prompt,choices,focus=true) {
   if(focus) get("title").focus();
 }
 function shelf() {
+  if (throwFrame !== null) cancelAnimationFrame(throwFrame);
+  throwFrame = null;
+  pendingGuess = null;
+  dragStart = null;
   draw("intro");
+  get("shelf-menu").hidden=false;
+  get("game-brand").hidden=true;
   get("tested").hidden=false;
   get("tested").textContent=tested.size+"/"+objects.length+" tested";
   const choices=objects.map((item,index)=>button((tested.has(item.name)?"✓ ":"")+item.name,()=>{
@@ -166,7 +173,7 @@ function predict() {
   draw("tub",item);
   panel("MAKE A PREDICTION",item.name+" in the tub?",
     "Will it sink or float?",
-    [button("Sink",()=>ready(false)),button("Float",()=>ready(true)),button("Object shelf",shelf)]);
+    [button("Sink",()=>ready(false)),button("Float",()=>ready(true))]);
 }
 function ready(guess) {
   pendingGuess=guess;
@@ -196,16 +203,19 @@ function drop() {
     const impact=item.floats?116:126;
     const y=t<.58?56+(impact-56)*fall*fall:impact+(end-impact)*settle;
     draw("tub",item,y,Math.max(0,(t-.43)/.57));
-    if(t<1) requestAnimationFrame(tick);
-    else reveal(guess,item);
+    if(t<1) throwFrame=requestAnimationFrame(tick);
+    else {
+      throwFrame=null;
+      reveal(guess,item);
+    }
   }
-  requestAnimationFrame(tick);
+  throwFrame=requestAnimationFrame(tick);
 }
 function reveal(guess,item) {
   tested.add(item.name);
   get("tested").textContent=tested.size+"/"+objects.length+" tested";
   const result=item.name+" "+(item.floats?"floats!":"sinks!");
-  const choices=[button("Object shelf",shelf),button("Throw again",predict)];
+  const choices=[button("Throw again",predict)];
   if(item.name==="Saturn") choices.unshift(button("Zoom in on the rings",ringQuestion));
   panel("TEST RESULT",result,
     (guess===item.floats?"You predicted it! ":"The splash surprised you! ")+item.fact,
@@ -258,6 +268,7 @@ if(phone) {
   get("game").hidden=false;
   full.hidden=!document.fullscreenEnabled||typeof document.documentElement.requestFullscreen!=="function";
   full.addEventListener("click",toggleFullscreen);
+  get("shelf-menu").addEventListener("click",shelf);
   document.addEventListener("fullscreenchange",()=>full.setAttribute("aria-label",document.fullscreenElement?"Exit fullscreen":"Enter fullscreen"));
   draw("intro");
   canvas.addEventListener("pointerdown",event=>{
