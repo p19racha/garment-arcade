@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a34b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Fly to four real worlds and search for clues to life beyond Earth.">
+<title>What If We Aren’t Alone? · Garment Arcade</title>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="worlds.js" defer></script>
+<script src="art.js" defer></script>
+<script src="game.js?v=3" defer></script>
+</head>
+<body>
+<main id="phone-gate" class="phone-gate">
+  <p class="brand"><span aria-hidden="true">✦</span> GARMENT ARCADE</p>
+  <h1>Play on your phone</h1>
+  <p>Tap the garment’s NFC tag with your phone, or open this link in your phone’s browser.</p>
+</main>
+<main id="arcade" class="arcade" hidden>
+<section class="console" aria-label="Galactic Discovery Adventure">
+  <div class="screen">
+    <canvas id="sky" width="384" height="216" aria-hidden="true"></canvas>
+  <nav class="nav" aria-label="Mission navigation">
+    <button id="map" type="button">Star map</button>
+    <button id="journal" type="button">Journal <span id="total">0/8</span></button>
+    <button id="fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen" hidden>⛶</button>
+  </nav>
+    <div id="intro" class="overlay hero">
+      <h1>What If We<br>Aren’t Alone?</h1>
+      <p>Explore. Scan. Discover. Learn.</p>
+      <button id="play" class="primary" type="button">Play</button>
+    </div>
+    <div id="flight-label" class="flight-label" hidden><strong id="place"></strong><span id="progress"></span></div>
+  <section id="destinations" class="destinations" aria-labelledby="map-title" hidden>
+    <h2 id="map-title" tabindex="-1">Choose a destination</h2>
+    <div id="world-list" class="world-list"></div>
+    <button id="practice" class="text-button" type="button">Practice flight</button>
+  </section>
+  <section id="log" class="log" aria-labelledby="log-title" hidden>
+    <h2 id="log-title" tabindex="-1">Galactic Discovery Journal</h2>
+    <div id="entries"></div>
+  </section>
+  </div>
+  <section id="flight" class="flight" aria-label="Flight controls" hidden>
+    <p id="status" role="status"></p>
+    <div id="sites" class="site-list" aria-label="Scan sites"></div>
+    <div class="controls">
+      <div class="joystick" role="group" aria-label="Joystick">
+        <button data-key="ArrowUp" aria-label="Move up">▲</button>
+        <button data-key="ArrowLeft" aria-label="Move left">◀</button>
+        <span class="stick" aria-hidden="true"></span>
+        <button data-key="ArrowRight" aria-label="Move right">▶</button>
+        <button data-key="ArrowDown" aria-label="Move down">▼</button>
+      </div>
+      <button id="scan" class="scan" type="button">Scan</button>
+    </div>
+    <button id="activity" class="primary" type="button" hidden>Analyze your clues</button>
+  </section>
+</section>
+</main>
+<dialog id="brief" aria-labelledby="brief-title">
+  <div class="brief-head"><h2 id="brief-title"></h2><button id="close" class="close" aria-label="Close">×</button></div>
+  <div id="brief-body"></div>
+</dialog>
+</body>
+</html>

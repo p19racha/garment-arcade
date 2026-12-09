@@ -1,0 +1,10 @@
+{
+  "name": "What If We Aren’t Alone?",
+  "short_name": "Garment Arcade",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#211a31",
+  "theme_color": "#a34b2d"
+}
+
