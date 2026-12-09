@@ -22,6 +22,8 @@ const observations = [
 const storageKey = "diamond-rain-lab-v1";
 const draw = createDiamondArt(get("scene"));
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const celebration = get("celebration");
+const resume = get("resume");
 const pumpButton = get("pump");
 const gauge = get("gauge");
 const growth = get("growth");
@@ -30,6 +32,7 @@ const pressurePerTap = 8;
 const pressureLossPerSecond = 22;
 const crystalThreshold = 80;
 const crystalSeconds = 4;
+const celebrationDelay = 2400;
 const next = get("next");
 const fullscreen = get("fullscreen");
 const records = new Map(worlds.map(world => [world.id,new Set()]));
@@ -116,7 +119,6 @@ function renderJournal() {
 function show(nextView, focus) {
   if(frame!==null) cancelAnimationFrame(frame);
   frame = null;
-  get("celebration").hidden = true;
   get("diamond-meter").classList.remove("celebrating");
   chamberWindow.classList.toggle("pumpable",nextView==="lab");
   view = nextView;
@@ -161,19 +163,8 @@ function finishCrystal() {
   formed = true;
   chamberWindow.classList.remove("pumpable");
   record(2);
-  get("celebration").hidden = false;
   get("diamond-meter").classList.add("celebrating");
-  if(reduceMotion.matches) draw({view,worlds,world:selected,progress:1,result:2});
-  else {
-    const start = performance.now();
-    function rain(time) {
-      const burst = Math.min(1,(time-start)/600);
-      const progress = .65+.35*burst;
-      draw({view,worlds,world:selected,progress,result:2,burst});
-      frame = burst<1 ? requestAnimationFrame(rain) : null;
-    }
-    frame = requestAnimationFrame(rain);
-  }
+  draw({view,worlds,world:selected,progress:1,result:2});
   get("result").textContent = "Diamond grown! "+observations[2]+" Diamonds grown: "+diamondsGrown+". "+selected.fact;
   pumpButton.textContent = "Grow another";
   const other = worlds.find(world => world!==selected);
@@ -181,6 +172,29 @@ function finishCrystal() {
   next.textContent = compared ? "Compare in journal" : "Visit "+other.name;
   next.onclick = compared ? ()=>show("journal","log-title") : ()=>openLab(other);
   next.hidden = false;
+  celebrate();
+}
+function celebrate() {
+  if(!get("diamond-rain").children.length) {
+    for(let i=0;i<38;i++) {
+      const gem = make("span");
+      gem.className = "rain-gem";
+      gem.style.setProperty("--left",((i*53)%102-3)+"%");
+      gem.style.setProperty("--top",((i*37)%103)+"%");
+      gem.style.setProperty("--size",(10+(i*7)%21)+"px");
+      gem.style.setProperty("--duration",(2.3+i%7*.25)+"s");
+      gem.style.setProperty("--delay",(-((i*17)%33)/10)+"s");
+      get("diamond-rain").append(gem);
+    }
+  }
+  get("celebration-count").textContent = "Diamonds grown: "+diamondsGrown;
+  resume.hidden = true;
+  celebration.classList.remove("ready");
+  celebration.showModal();
+  setTimeout(()=>{
+    celebration.classList.add("ready");
+    resume.hidden = false;
+  },celebrationDelay);
 }
 function updateZone() {
   const nextZone = pressure>=crystalThreshold ? 2 : pressure>=35 ? 1 : 0;
@@ -250,12 +264,19 @@ if(phone) {
   get("map").addEventListener("click",()=>show("map","map-title"));
   get("journal").addEventListener("click",()=>show("journal","log-title"));
   pumpButton.addEventListener("click",()=>{
+    if(celebration.open) return;
     if(formed) {
       openLab(selected);
       pumpButton.focus({preventScroll:true});
     } else pump();
   });
   chamberWindow.addEventListener("click",pump);
+  celebration.addEventListener("cancel",event=>event.preventDefault());
+  resume.addEventListener("click",()=>{
+    if(resume.hidden) return;
+    celebration.close();
+    get("result").focus({preventScroll:true});
+  });
   updateDiamondCount();
   show("intro");
 }

@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#241e47">
 <meta name="description" content="Explore Uranus and Neptune and make a simulated diamond in a pocket-sized pressure lab.">
 <title>Are Diamonds Made from Stars? · Garment Arcade</title>
-<link rel="stylesheet" href="style.css?v=5">
-<script src="art.js?v=2" defer></script>
-<script src="game.js?v=5" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="art.js?v=3" defer></script>
+<script src="game.js?v=6" defer></script>
 </head>
 <body>
 <main id="gate" class="gate">
@@ -29,7 +29,6 @@
     <div class="window">
       <canvas id="scene" width="384" height="216" aria-hidden="true"></canvas>
       <span id="scene-label" class="scene-label" hidden>Simulation</span>
-      <p id="celebration" class="celebration" aria-hidden="true" hidden>✦ Diamond grown! ✦</p>
     </div>
     <section id="intro" class="panel" aria-labelledby="title">
       <p class="eyebrow">DIAMOND RAIN LAB</p>
@@ -58,7 +57,7 @@
         <button id="pump" type="button">Tap to pump</button>
         <button id="next" type="button" hidden></button>
       </div>
-      <p id="result" class="result" role="status" aria-atomic="true">Tap the chamber or use the pump button.</p>
+      <p id="result" class="result" role="status" aria-atomic="true" tabindex="-1">Tap the chamber or use the pump button.</p>
     </section>
     <section id="log" class="panel" aria-labelledby="log-title" hidden>
       <h2 id="log-title" tabindex="-1">Lab Journal</h2>
@@ -76,5 +75,16 @@
     </section>
   </div>
 </main>
+<dialog id="celebration" class="celebration" aria-labelledby="celebration-title">
+  <div id="diamond-rain" class="diamond-rain" aria-hidden="true"></div>
+  <div class="celebration-card">
+    <h2 id="celebration-title" tabindex="-1" autofocus>Diamond grown!</h2>
+    <p>Take a break and watch the diamond rain.</p>
+    <p id="celebration-count" class="celebration-count"></p>
+    <div class="celebration-actions">
+      <button id="resume" type="button" hidden>Continue</button>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
