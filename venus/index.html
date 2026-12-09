@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243b6d">
+<meta name="description" content="Race a Venus spin against its orbit in a pocket-sized birthday party.">
+<title>6 Birthdays in 4 Days? · Garment Arcade</title>
+<link rel="stylesheet" href="style.css">
+<script src="art.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<main id="gate" class="gate">
+  <p class="brand">✦ GARMENT ARCADE</p><h1>Play on your phone</h1>
+  <p>Tap the garment’s NFC tag with your phone, or open this link in your phone’s browser.</p>
+</main>
+<main id="game" class="cabinet" hidden>
+  <div class="console">
+    <header>
+      <span id="brand" class="brand">✦ GARMENT ARCADE</span>
+      <nav id="menu" aria-label="Game menu" hidden>
+        <button id="missions" type="button">Party map</button>
+        <button id="facts" type="button">Time facts</button>
+      </nav>
+      <button id="full" type="button" aria-label="Enter fullscreen" hidden>⛶</button>
+    </header>
+    <div class="screen">
+      <canvas id="sky" width="384" height="216" aria-hidden="true"></canvas>
+    </div>
+    <section class="panel" id="panel" aria-labelledby="title">
+      <p class="eyebrow" id="eyebrow">VENUS BIRTHDAY PARTY</p>
+      <h1 id="title" tabindex="-1">6 birthdays in 4 days?</h1>
+      <p id="prompt">Put on your party hat. See what happens when a planet’s year races its spin.</p>
+      <div id="clock" hidden>
+        <dl class="readouts">
+          <div><dt>Earth days</dt><dd id="days">0</dd></div>
+          <div><dt>Venus birthdays</dt><dd id="birthdays">0</dd></div>
+          <div><dt>Venus spins</dt><dd id="spins">0</dd></div>
+        </dl>
+        <div class="track"><label for="orbit">Orbit <span id="orbit-text"></span></label><progress id="orbit" max="225" value="0"></progress></div>
+        <div class="track"><label for="spin">Spin <span id="spin-text"></span></label><progress id="spin" max="243" value="0"></progress></div>
+      </div>
+      <p id="result" class="result" role="status" hidden></p>
+      <div id="actions" class="actions"><button id="play" type="button">Play</button></div>
+      <div id="fact-cards" hidden>
+        <dl class="fact-cards">
+          <div><dt>One Earth day</dt><dd>About 24 hours from one sunrise to the next.</dd></div>
+          <div><dt>One Venus spin</dt><dd>About 243 Earth days for Venus to turn once on its axis.</dd></div>
+          <div><dt>One Venus year</dt><dd>About 225 Earth days for Venus to orbit the Sun. Each orbit earns a birthday candle in the game.</dd></div>
+          <div><dt>One Venus solar day</dt><dd>About 117 Earth days from sunrise to sunrise. Venus spins backward compared with Earth, so the Sun rises in the west.</dd></div>
+        </dl>
+        <a href="https://spaceplace.nasa.gov/all-about-venus/en/">Explore Venus with NASA</a>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
