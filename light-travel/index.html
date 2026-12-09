@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#294e77">
+<meta name="description" content="Guide an alien telescope and discover what Earth’s older light can show.">
+<title>What Would an Alien See? · Garment Arcade</title>
+<link rel="stylesheet" href="style.css">
+<script src="art.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<main id="gate" class="gate">
+  <p class="brand">✦ GARMENT ARCADE</p><h1>Play on your phone</h1>
+  <p>Tap the garment’s NFC tag with your phone, or open this link in your phone’s browser.</p>
+</main>
+<main id="game" class="cabinet" hidden>
+  <div class="console">
+    <header>
+      <span id="brand" class="brand">✦ GARMENT ARCADE</span>
+      <nav id="nav" aria-label="Game menu" hidden>
+        <button id="route" type="button">Flight map</button>
+        <button id="log" type="button">Photo log <span id="count">0/5</span></button>
+      </nav>
+      <button id="full" type="button" aria-label="Enter fullscreen" hidden>⛶</button>
+    </header>
+    <div class="screen">
+      <canvas id="sky" width="384" height="216" aria-hidden="true"></canvas>
+      <p id="screen-label" class="screen-label" hidden>Illustrated view</p>
+    </div>
+    <section class="panel" aria-labelledby="title">
+      <p id="eyebrow" class="eyebrow">ALIEN OBSERVATORY</p>
+      <h1 id="title" tabindex="-1">What would an alien see?</h1>
+      <p id="prompt">Fly away from Earth, tune your telescope, and collect postcards from its past.</p>
+      <div id="distance" class="distance" hidden>
+        <button id="closer" type="button">Closer</button>
+        <div><span>Distance from Earth</span><strong id="range"></strong></div>
+        <button id="farther" type="button">Farther</button>
+      </div>
+      <div id="tuning" class="tuning" hidden>
+        <div class="tuning-controls">
+          <button id="left" type="button" aria-label="Aim left">◀</button>
+          <input id="aim" type="range" min="0" max="8" value="4" aria-label="Telescope aim">
+          <button id="right" type="button" aria-label="Aim right">▶</button>
+        </div>
+        <p id="signal" role="status"></p>
+        <button id="scan" type="button">Scan Earth</button>
+      </div>
+      <p id="result" class="result" role="status" hidden></p>
+      <div id="actions" class="actions"><button id="play" type="button">Play</button></div>
+      <section id="journal" hidden>
+        <div id="photos"></div>
+        <div class="science">
+          <h2>Why does farther mean earlier?</h2>
+          <p>A light-year is the distance light travels in one year. At a station one light-year away, the light arriving from Earth left a year earlier.</p>
+          <p>Each station imagines an observer already there. The pictures are reconstructions for the game. A telescope that could pick out animals on Earth from millions of light-years away is imaginary.</p>
+          <div class="sources"><a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/">NASA on looking back in time</a>
+          <a href="https://naturalhistory.si.edu/education/teaching-resources/paleontology/extinction-over-time">Smithsonian on the dinosaur extinction</a></div>
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+</body>
+</html>
