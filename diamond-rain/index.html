@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241e47">
+<meta name="description" content="Explore Uranus and Neptune and make a simulated diamond in a pocket-sized pressure lab.">
+<title>Are Diamonds Made from Stars? · Garment Arcade</title>
+<link rel="stylesheet" href="style.css">
+<script src="art.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<main id="gate" class="gate">
+  <p class="brand">✦ GARMENT ARCADE</p>
+  <h1>Play on your phone</h1>
+  <p>Tap the garment’s NFC tag with your phone, or open this link in your phone’s browser.</p>
+</main>
+<main id="game" class="cabinet" hidden>
+  <div class="console">
+    <header>
+      <span id="brand" class="brand">✦ GARMENT ARCADE</span>
+      <nav id="nav" aria-label="Game menu" hidden>
+        <button id="map" type="button">Planet map</button>
+        <button id="journal" type="button">Lab Journal</button>
+      </nav>
+      <button id="fullscreen" type="button" aria-label="Enter fullscreen" hidden>⛶</button>
+    </header>
+    <div class="window">
+      <canvas id="scene" width="384" height="216" aria-hidden="true"></canvas>
+      <span id="scene-label" class="scene-label" hidden>Simulation</span>
+    </div>
+    <section id="intro" class="panel" aria-labelledby="title">
+      <p class="eyebrow">DIAMOND RAIN LAB</p>
+      <h1 id="title">Are diamonds made from stars?</h1>
+      <p>Travel inside two ice giants and see what extreme pressure can do to carbon.</p>
+      <button id="play" type="button">Play</button>
+    </section>
+    <section id="destinations" class="panel" aria-labelledby="map-title" hidden>
+      <h2 id="map-title" tabindex="-1">Choose an ice giant</h2>
+      <div id="planets" class="planet-list"></div>
+    </section>
+    <section id="experiment" class="panel" aria-labelledby="lab-title" hidden>
+      <p class="eyebrow">PRESSURE EXPERIMENT</p>
+      <h2 id="lab-title" tabindex="-1"></h2>
+      <p class="heat">The model keeps heat fixed while you change pressure.</p>
+      <label for="pressure">Pressure <strong id="pressure-label">Low</strong></label>
+      <input id="pressure" type="range" min="0" max="2" step="1" value="0" aria-valuetext="Low">
+      <div class="levels" aria-hidden="true"><span>Low</span><span>High</span><span>Extreme</span></div>
+      <div class="actions">
+        <button id="test" type="button">Test sample</button>
+        <button id="next" type="button" hidden></button>
+      </div>
+      <p id="result" class="result" role="status" aria-atomic="true">Choose a pressure and test the sample.</p>
+    </section>
+    <section id="log" class="panel" aria-labelledby="log-title" hidden>
+      <h2 id="log-title" tabindex="-1">Lab Journal</h2>
+      <div id="entries"></div>
+      <section class="science">
+        <h3>Are diamonds made from stars?</h3>
+        <p>Stars made the carbon atoms that can become diamond. The crystals themselves grow when those atoms join in a repeating pattern.</p>
+        <p>Scientists have made tiny diamonds in lab samples under intense pressure and heat. Those experiments suggest diamonds might form and sink deep inside ice giants. Scientists have yet to see diamond rain inside Uranus or Neptune.</p>
+        <div class="sources">
+          <a href="https://science.nasa.gov/mission/webb/star-lifecycle/">NASA on carbon</a>
+          <a href="https://www6.slac.stanford.edu/news/2024-01-08-diamond-rain-icy-planets-offers-clues-magnetic-field-mysteries">SLAC on diamond rain</a>
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+</body>
+</html>
