@@ -22,14 +22,25 @@ const observations = [
 const storageKey = "diamond-rain-lab-v1";
 const draw = createDiamondArt(get("scene"));
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const pressure = get("pressure");
-const test = get("test");
+const pumpButton = get("pump");
+const gauge = get("gauge");
+const growth = get("growth");
+const chamberWindow = document.querySelector(".window");
+const pressurePerTap = 14;
+const pressureLossPerSecond = 16;
+const crystalThreshold = 72;
+const crystalSeconds = 2.5;
 const next = get("next");
 const fullscreen = get("fullscreen");
 const records = new Map(worlds.map(world => [world.id,new Set()]));
 let view = "intro";
 let selected = null;
 let frame = null;
+let pressure = 0;
+let sustained = 0;
+let previousTime = 0;
+let zone = 0;
+let formed = false;
 
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -44,7 +55,9 @@ try {
 }
 
 function record(setting) {
-  records.get(selected.id).add(setting);
+  const found = records.get(selected.id);
+  if(found.has(setting)) return;
+  found.add(setting);
   try {
     const saved = Object.fromEntries(worlds.map(world => [world.id,[...records.get(world.id)]]));
     localStorage.setItem(storageKey,JSON.stringify(saved));
@@ -90,8 +103,7 @@ function renderJournal() {
 function show(nextView, focus) {
   if(frame!==null) cancelAnimationFrame(frame);
   frame = null;
-  pressure.disabled = false;
-  test.disabled = false;
+  chamberWindow.classList.toggle("pumpable",nextView==="lab");
   view = nextView;
   get("intro").hidden = view!=="intro";
   get("brand").hidden = view!=="intro";
@@ -109,53 +121,90 @@ function show(nextView, focus) {
   draw({view,worlds,world:selected});
   if(focus) get(focus).focus({preventScroll:true});
 }
-function updatePressure() {
-  const value = settings[Number(pressure.value)];
-  get("pressure-label").textContent = value;
-  pressure.setAttribute("aria-valuetext",value);
+function updateGauge() {
+  const rounded = Math.round(pressure);
+  get("needle").style.transform = "rotate("+(180+pressure*1.8)+"deg)";
+  gauge.setAttribute("aria-valuenow",String(rounded));
+  gauge.setAttribute("aria-valuetext",zone===2?"Crystal zone":settings[zone]);
+  growth.value = sustained;
 }
 function openLab(world) {
   selected = world;
-  pressure.value = "0";
-  updatePressure();
+  pressure = 0;
+  sustained = 0;
+  zone = 0;
+  formed = false;
+  pumpButton.textContent = "Tap to pump";
+  updateGauge();
   get("lab-title").textContent = world.name+" lab";
-  get("result").textContent = "Choose a pressure and test the sample.";
+  get("result").textContent = "Tap the chamber or use the pump button.";
   next.hidden = true;
   show("lab","lab-title");
 }
-function finishTest(setting) {
+function finishCrystal() {
   frame = null;
-  record(setting);
-  pressure.disabled = false;
-  test.disabled = false;
-  get("result").textContent = observations[setting]+(setting===2?" "+selected.fact:"");
-  if(setting===2) {
-    const other = worlds.find(world => world!==selected);
-    const compared = records.get(other.id).has(2);
-    next.textContent = compared ? "Compare in journal" : "Visit "+other.name;
-    next.onclick = compared ? ()=>show("journal","log-title") : ()=>openLab(other);
-    next.hidden = false;
+  formed = true;
+  chamberWindow.classList.remove("pumpable");
+  record(2);
+  if(reduceMotion.matches) draw({view,worlds,world:selected,progress:1,result:2});
+  else {
+    const start = performance.now();
+    function rain(time) {
+      const progress = Math.min(1,.65+(time-start)/1500);
+      draw({view,worlds,world:selected,progress,result:2});
+      frame = progress<1 ? requestAnimationFrame(rain) : null;
+    }
+    frame = requestAnimationFrame(rain);
   }
+  get("result").textContent = observations[2]+" "+selected.fact;
+  pumpButton.textContent = "Grow another";
+  const other = worlds.find(world => world!==selected);
+  const compared = records.get(other.id).has(2);
+  next.textContent = compared ? "Compare in journal" : "Visit "+other.name;
+  next.onclick = compared ? ()=>show("journal","log-title") : ()=>openLab(other);
+  next.hidden = false;
 }
-function testSample() {
-  const setting = Number(pressure.value);
-  next.hidden = true;
-  if(reduceMotion.matches) {
-    draw({view,worlds,world:selected,progress:1,result:setting});
-    finishTest(setting);
+function updateZone() {
+  const nextZone = pressure>=crystalThreshold ? 2 : pressure>=35 ? 1 : 0;
+  if(nextZone===zone) return;
+  const lostCrystalZone = zone===2 && nextZone<2;
+  zone = nextZone;
+  if(zone===1 && !lostCrystalZone) record(1);
+  get("result").textContent = lostCrystalZone ? "Pressure fell. Tap to get back into the crystal zone." :
+    zone===2 ? "Crystal zone reached. Keep tapping!" : observations[zone];
+}
+function tick(time) {
+  const elapsed = Math.max(0,(time-previousTime)/1000);
+  previousTime = time;
+  const timeAbove = Math.max(0,(pressure-crystalThreshold)/pressureLossPerSecond);
+  if(elapsed>.25) sustained=0;
+  else if(zone===2) sustained = Math.min(crystalSeconds,sustained+Math.min(elapsed,timeAbove));
+  pressure = Math.max(0,pressure-elapsed*pressureLossPerSecond);
+  if(sustained>=crystalSeconds) {
+    pressure = Math.max(crystalThreshold,pressure);
+    updateGauge();
+    finishCrystal();
     return;
   }
-  pressure.disabled = true;
-  test.disabled = true;
-  get("result").textContent = "Testing at "+settings[setting].toLowerCase()+" pressure…";
-  const start = performance.now();
-  function tick(now) {
-    const progress = Math.min(1,(now-start)/950);
-    draw({view,worlds,world:selected,progress,result:setting});
-    if(progress<1) frame = requestAnimationFrame(tick);
-    else finishTest(setting);
+  updateZone();
+  if(zone<2) sustained=0;
+  updateGauge();
+  if(!reduceMotion.matches) draw({view,worlds,world:selected,progress:pressure/100,result:Math.min(zone,1)});
+  frame = pressure>0 ? requestAnimationFrame(tick) : null;
+}
+function pump() {
+  if(view!=="lab" || formed) return;
+  if(!records.get(selected.id).has(0)) {
+    record(0);
+    get("result").textContent = observations[0];
   }
-  frame = requestAnimationFrame(tick);
+  pressure = Math.min(100,pressure+pressurePerTap);
+  updateZone();
+  updateGauge();
+  if(frame===null) {
+    previousTime = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
 }
 async function toggleFullscreen() {
   if(!document.fullscreenEnabled) return;
@@ -182,7 +231,12 @@ if(phone) {
   });
   get("map").addEventListener("click",()=>show("map","map-title"));
   get("journal").addEventListener("click",()=>show("journal","log-title"));
-  pressure.addEventListener("input",updatePressure);
-  test.addEventListener("click",testSample);
+  pumpButton.addEventListener("click",()=>{
+    if(formed) {
+      openLab(selected);
+      pumpButton.focus({preventScroll:true});
+    } else pump();
+  });
+  chamberWindow.addEventListener("click",pump);
   show("intro");
 }

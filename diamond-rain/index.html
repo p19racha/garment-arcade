@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#241e47">
 <meta name="description" content="Explore Uranus and Neptune and make a simulated diamond in a pocket-sized pressure lab.">
 <title>Are Diamonds Made from Stars? · Garment Arcade</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="art.js" defer></script>
-<script src="game.js" defer></script>
+<script src="game.js?v=2" defer></script>
 </head>
 <body>
 <main id="gate" class="gate">
@@ -43,15 +43,20 @@
     <section id="experiment" class="panel" aria-labelledby="lab-title" hidden>
       <p class="eyebrow">PRESSURE EXPERIMENT</p>
       <h2 id="lab-title" tabindex="-1"></h2>
-      <p class="heat">The model keeps heat fixed while you change pressure.</p>
-      <label for="pressure">Pressure <strong id="pressure-label">Low</strong></label>
-      <input id="pressure" type="range" min="0" max="2" step="1" value="0" aria-valuetext="Low">
-      <div class="levels" aria-hidden="true"><span>Low</span><span>High</span><span>Extreme</span></div>
+      <p class="heat">Tap to raise pressure. Keep the needle in the crystal zone for 2.5 seconds.</p>
+      <div class="instrument">
+        <div id="gauge" class="gauge" role="meter" aria-label="Simulated pressure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Low">
+          <div class="dial" aria-hidden="true"><span id="needle"></span></div>
+          <div class="gauge-labels" aria-hidden="true"><span>Low</span><span>High</span><span>Crystal zone</span></div>
+        </div>
+        <label for="growth">Crystal growth</label>
+        <progress id="growth" max="2.5" value="0"></progress>
+      </div>
       <div class="actions">
-        <button id="test" type="button">Test sample</button>
+        <button id="pump" type="button">Tap to pump</button>
         <button id="next" type="button" hidden></button>
       </div>
-      <p id="result" class="result" role="status" aria-atomic="true">Choose a pressure and test the sample.</p>
+      <p id="result" class="result" role="status" aria-atomic="true">Tap the chamber or use the pump button.</p>
     </section>
     <section id="log" class="panel" aria-labelledby="log-title" hidden>
       <h2 id="log-title" tabindex="-1">Lab Journal</h2>

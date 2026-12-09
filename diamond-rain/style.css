@@ -48,10 +48,25 @@ canvas { width: 100%; max-height: 43dvh; object-fit: contain; display: block; im
 .planet-list, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .planet-list button { display: grid; flex: 1 1 115px; gap: 2px; text-align: left; padding: 9px; }
 .planet-list small { font: .88rem system-ui, sans-serif; }
-.heat, .levels { font-size: .9rem; color: #ded1f4; }
-label { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
-input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--lavender); }
-.levels { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.heat { font-size: .9rem; color: #ded1f4; }
+.window.pumpable, #pump { touch-action: manipulation; }
+.window.pumpable { cursor: pointer; }
+.instrument { display: grid; gap: 3px; margin-bottom: 10px; }
+.gauge { width: min(100%, 235px); margin-inline: auto; }
+.dial {
+  position: relative; width: 78%; margin: auto; aspect-ratio: 2 / 1; overflow: hidden;
+  border-radius: 100% 100% 0 0 / 200% 200% 0 0;
+  background: conic-gradient(from 270deg at 50% 100%, #8277ad 0deg 62deg, #a4a3d7 62deg 130deg, #a1e3ea 130deg 180deg, transparent 180deg);
+}
+.dial::before { content: ""; position: absolute; inset: 10px 10px 0; border-radius: inherit; background: #201935; }
+.dial::after { content: ""; position: absolute; bottom: 0; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50% 50% 0 0; background: var(--cream); }
+#needle {
+  position: absolute; left: 50%; bottom: 0; width: 40%; height: 3px;
+  transform-origin: 0 50%; transform: rotate(180deg); background: var(--cream);
+}
+.gauge-labels { display: flex; justify-content: space-between; gap: 4px; font: .82rem "Courier New",monospace; }
+.instrument label { font-weight: 700; font-size: .9rem; }
+.instrument progress { width: 100%; height: 11px; accent-color: var(--blue); }
 .result { padding: 9px; margin: 12px 0 0; border-left: 4px solid #a9dcf4; background: #261d40; }
 .entry, .science { margin: 9px 0; padding: 10px; border: 1px solid #83729f; border-radius: 5px; background: #261d40; }
 .entry p:last-child { margin-bottom: 0; }
