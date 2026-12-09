@@ -41,6 +41,7 @@ let sustained = 0;
 let previousTime = 0;
 let zone = 0;
 let formed = false;
+let diamondsGrown = 0;
 
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -50,20 +51,32 @@ try {
       if (Number.isInteger(value) && value >= 0 && value < settings.length) records.get(world.id).add(value);
     }
   }
+  const completedWorlds = worlds.filter(world => records.get(world.id).has(2)).length;
+  diamondsGrown = Number.isSafeInteger(saved?.diamondsGrown)
+    ? Math.max(completedWorlds,saved.diamondsGrown) : completedWorlds;
 } catch {
   // A fresh journal is available when storage is inaccessible or invalid.
 }
 
 function record(setting) {
   const found = records.get(selected.id);
-  if(found.has(setting)) return;
+  if(setting===2) {
+    diamondsGrown++;
+    updateDiamondCount();
+  } else if(found.has(setting)) return;
   found.add(setting);
   try {
     const saved = Object.fromEntries(worlds.map(world => [world.id,[...records.get(world.id)]]));
+    saved.diamondsGrown = diamondsGrown;
     localStorage.setItem(storageKey,JSON.stringify(saved));
   } catch {
     // Keep the session journal available even without writable storage.
   }
+}
+
+function updateDiamondCount() {
+  get("diamond-count").textContent = String(diamondsGrown);
+  get("journal-count").textContent = String(diamondsGrown);
 }
 
 function make(tag,text) {
@@ -156,7 +169,7 @@ function finishCrystal() {
     }
     frame = requestAnimationFrame(rain);
   }
-  get("result").textContent = observations[2]+" "+selected.fact;
+  get("result").textContent = observations[2]+" Diamonds grown: "+diamondsGrown+". "+selected.fact;
   pumpButton.textContent = "Grow another";
   const other = worlds.find(world => world!==selected);
   const compared = records.get(other.id).has(2);
@@ -238,5 +251,6 @@ if(phone) {
     } else pump();
   });
   chamberWindow.addEventListener("click",pump);
+  updateDiamondCount();
   show("intro");
 }

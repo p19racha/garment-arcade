@@ -69,6 +69,13 @@ canvas { width: 100%; max-height: 43dvh; object-fit: contain; display: block; im
 .gauge-labels { display: flex; justify-content: space-between; gap: 4px; font: .82rem "Courier New",monospace; }
 .instrument label { font-weight: 700; font-size: .9rem; }
 .instrument progress { width: 100%; height: 11px; accent-color: var(--blue); }
+.diamond-meter {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: fit-content; margin: 0 auto 12px; padding: 4px 12px; border: 1px solid #83729f;
+  border-radius: 5px; background: #261d40; color: var(--blue);
+  font: 900 .95rem "Courier New", monospace;
+}
+.diamond-meter strong { color: var(--cream); font-size: 1.2em; font-variant-numeric: tabular-nums; }
 .result { padding: 9px; margin: 12px 0 0; border-left: 4px solid #a9dcf4; background: #261d40; }
 .entry, .science { margin: 9px 0; padding: 10px; border: 1px solid #83729f; border-radius: 5px; background: #261d40; }
 .entry p:last-child { margin-bottom: 0; }

@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#241e47">
 <meta name="description" content="Explore Uranus and Neptune and make a simulated diamond in a pocket-sized pressure lab.">
 <title>Are Diamonds Made from Stars? · Garment Arcade</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="art.js" defer></script>
-<script src="game.js?v=3" defer></script>
+<script src="game.js?v=4" defer></script>
 </head>
 <body>
 <main id="gate" class="gate">
@@ -52,6 +52,7 @@
         <label for="growth">Crystal growth</label>
         <progress id="growth" max="4" value="0"></progress>
       </div>
+      <p class="diamond-meter"><span aria-hidden="true">◆</span> Diamonds grown <strong id="diamond-count">0</strong></p>
       <div class="actions">
         <button id="pump" type="button">Tap to pump</button>
         <button id="next" type="button" hidden></button>
@@ -60,6 +61,7 @@
     </section>
     <section id="log" class="panel" aria-labelledby="log-title" hidden>
       <h2 id="log-title" tabindex="-1">Lab Journal</h2>
+      <p class="diamond-meter"><span aria-hidden="true">◆</span> Diamonds grown <strong id="journal-count">0</strong></p>
       <div id="entries"></div>
       <section class="science">
         <h3>Are diamonds made from stars?</h3>
