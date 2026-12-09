@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#294e77">
 <meta name="description" content="Guide an alien telescope and discover what Earth’s older light can show.">
 <title>What Would an Alien See? · Garment Arcade</title>
-<link rel="stylesheet" href="style.css">
-<script src="art.js" defer></script>
-<script src="game.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="art.js?v=2" defer></script>
+<script src="game.js?v=2" defer></script>
 </head>
 <body>
 <main id="gate" class="gate">
@@ -20,8 +20,8 @@
     <header>
       <span id="brand" class="brand">✦ GARMENT ARCADE</span>
       <nav id="nav" aria-label="Game menu" hidden>
-        <button id="route" type="button">Flight map</button>
-        <button id="log" type="button">Photo log <span id="count">0/5</span></button>
+        <button id="route" type="button">Spaceship</button>
+        <button id="log" type="button">Photo log <span id="count">0/7</span></button>
       </nav>
       <button id="full" type="button" aria-label="Enter fullscreen" hidden>⛶</button>
     </header>
@@ -32,20 +32,15 @@
     <section class="panel" aria-labelledby="title">
       <p id="eyebrow" class="eyebrow">ALIEN OBSERVATORY</p>
       <h1 id="title" tabindex="-1">What would an alien see?</h1>
-      <p id="prompt">Fly away from Earth, tune your telescope, and collect postcards from its past.</p>
+      <p id="prompt">Lift off from Earth and look back through your spaceship’s telescope.</p>
       <div id="distance" class="distance" hidden>
-        <button id="closer" type="button">Closer</button>
+        <button id="closer" type="button">Fly closer</button>
         <div><span>Distance from Earth</span><strong id="range"></strong></div>
-        <button id="farther" type="button">Farther</button>
+        <button id="farther" type="button">Fly farther</button>
       </div>
-      <div id="tuning" class="tuning" hidden>
-        <div class="tuning-controls">
-          <button id="left" type="button" aria-label="Aim left">◀</button>
-          <input id="aim" type="range" min="0" max="8" value="4" aria-label="Telescope aim">
-          <button id="right" type="button" aria-label="Aim right">▶</button>
-        </div>
-        <p id="signal" role="status"></p>
-        <button id="scan" type="button">Scan Earth</button>
+      <div id="telescope-controls" class="actions" hidden>
+        <button id="telescope" type="button" aria-pressed="false">Look through telescope</button>
+        <button id="capture" type="button" hidden>Save postcard</button>
       </div>
       <p id="result" class="result" role="status" hidden></p>
       <div id="actions" class="actions"><button id="play" type="button">Play</button></div>
@@ -54,9 +49,10 @@
         <div class="science">
           <h2>Why does farther mean earlier?</h2>
           <p>A light-year is the distance light travels in one year. At a station one light-year away, the light arriving from Earth left a year earlier.</p>
-          <p>Each station imagines an observer already there. The pictures are reconstructions for the game. A telescope that could pick out animals on Earth from millions of light-years away is imaginary.</p>
+          <p>The game skips the travel time between stops and imagines an observer already at each distance. The telescope scenes are illustrations. A telescope that could pick out animals on Earth from millions of light-years away is imaginary.</p>
           <div class="sources"><a href="https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/">NASA on looking back in time</a>
-          <a href="https://naturalhistory.si.edu/education/teaching-resources/paleontology/extinction-over-time">Smithsonian on the dinosaur extinction</a></div>
+          <a href="https://naturalhistory.si.edu/education/teaching-resources/paleontology/extinction-over-time">Smithsonian on the dinosaur extinction</a>
+          <a href="https://www.metmuseum.org/ko/essays/augustan-rule-27-b-c-14-a-d">The Met on ancient Rome</a></div>
         </div>
       </section>
     </section>
