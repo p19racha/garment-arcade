@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#31547d">
+<meta name="description" content="Predict, splash, and explore Saturn’s rings in the Giant Bathtub.">
+<title>Could a Planet Float? · Garment Arcade</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<main id="gate" class="gate">
+  <p class="brand">✦ GARMENT ARCADE</p>
+  <h1>Play on your phone</h1>
+  <p>Tap the garment’s NFC tag with your phone, or open this link in your phone’s browser.</p>
+</main>
+<main id="game" class="cabinet" hidden>
+  <div class="screen">
+    <header><span class="brand">✦ GARMENT ARCADE</span><button id="full" aria-label="Enter fullscreen" hidden>⛶</button></header>
+    <canvas id="scene" width="320" height="180" aria-hidden="true"></canvas>
+    <section class="panel" aria-label="Giant Bathtub">
+      <p id="stage" class="stage">THE GIANT BATHTUB</p>
+      <h1 id="title" tabindex="-1">Could a planet float?</h1>
+      <p id="prompt" role="status">Make a prediction, make a splash, then zoom in on Saturn’s rings.</p>
+      <div id="density" hidden></div>
+      <div id="actions" class="actions"><button id="play" class="gold">Play</button></div>
+      <a id="source" href="https://science.nasa.gov/saturn/facts/" hidden>Explore Saturn with NASA</a>
+    </section>
+  </div>
+</main>
+</body>
+</html>
