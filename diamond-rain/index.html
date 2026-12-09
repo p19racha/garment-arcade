@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#241e47">
 <meta name="description" content="Explore Uranus and Neptune and make a simulated diamond in a pocket-sized pressure lab.">
 <title>Are Diamonds Made from Stars? · Garment Arcade</title>
-<link rel="stylesheet" href="style.css?v=4">
-<script src="art.js" defer></script>
-<script src="game.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="art.js?v=2" defer></script>
+<script src="game.js?v=5" defer></script>
 </head>
 <body>
 <main id="gate" class="gate">
@@ -29,6 +29,7 @@
     <div class="window">
       <canvas id="scene" width="384" height="216" aria-hidden="true"></canvas>
       <span id="scene-label" class="scene-label" hidden>Simulation</span>
+      <p id="celebration" class="celebration" aria-hidden="true" hidden>✦ Diamond grown! ✦</p>
     </div>
     <section id="intro" class="panel" aria-labelledby="title">
       <p class="eyebrow">DIAMOND RAIN LAB</p>
@@ -52,7 +53,7 @@
         <label for="growth">Crystal growth</label>
         <progress id="growth" max="4" value="0"></progress>
       </div>
-      <p class="diamond-meter"><span aria-hidden="true">◆</span> Diamonds grown <strong id="diamond-count">0</strong></p>
+      <p id="diamond-meter" class="diamond-meter"><span aria-hidden="true">◆</span> Diamonds grown <strong id="diamond-count">0</strong></p>
       <div class="actions">
         <button id="pump" type="button">Tap to pump</button>
         <button id="next" type="button" hidden></button>

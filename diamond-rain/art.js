@@ -99,7 +99,7 @@ function createDiamondArt(canvas) {
     }
     for(let i=0;i<3;i++) rect(247+i*11,179,5,3,"#d7bdec");
   }
-  return function draw({ view, worlds, world, progress=0, result=null }) {
+  return function draw({ view, worlds, world, progress=0, result=null, burst=1 }) {
     backdrop();
     if(view!=="lab") {
       planet(100,101,53,worlds[0]);
@@ -114,6 +114,18 @@ function createDiamondArt(canvas) {
       for(let i=0;i<6;i++) {
         const y=82+i*7+fall*(20+i*5);
         gem(120+i*7,y,3+i%2,world.palette[0]);
+      }
+      if(burst<1) {
+        const colors = ["#c7f1ff","#e4c8ff","#ffe0a9"];
+        for(let i=0;i<16;i++) {
+          const angle = i*Math.PI/8;
+          const distance = 8+burst*(23+i%3*12);
+          const x = 279+Math.cos(angle)*distance;
+          const y = 127+Math.sin(angle)*distance-burst*14;
+          const size = Math.max(1,Math.round(4*(1-burst)));
+          rect(x-size,y,size*2+1,1,colors[i%3]);
+          rect(x,y-size,1,size*2+1,colors[i%3]);
+        }
       }
     }
   };

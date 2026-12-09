@@ -116,6 +116,8 @@ function renderJournal() {
 function show(nextView, focus) {
   if(frame!==null) cancelAnimationFrame(frame);
   frame = null;
+  get("celebration").hidden = true;
+  get("diamond-meter").classList.remove("celebrating");
   chamberWindow.classList.toggle("pumpable",nextView==="lab");
   view = nextView;
   get("intro").hidden = view!=="intro";
@@ -159,17 +161,20 @@ function finishCrystal() {
   formed = true;
   chamberWindow.classList.remove("pumpable");
   record(2);
+  get("celebration").hidden = false;
+  get("diamond-meter").classList.add("celebrating");
   if(reduceMotion.matches) draw({view,worlds,world:selected,progress:1,result:2});
   else {
     const start = performance.now();
     function rain(time) {
-      const progress = Math.min(1,.65+(time-start)/1500);
-      draw({view,worlds,world:selected,progress,result:2});
-      frame = progress<1 ? requestAnimationFrame(rain) : null;
+      const burst = Math.min(1,(time-start)/600);
+      const progress = .65+.35*burst;
+      draw({view,worlds,world:selected,progress,result:2,burst});
+      frame = burst<1 ? requestAnimationFrame(rain) : null;
     }
     frame = requestAnimationFrame(rain);
   }
-  get("result").textContent = observations[2]+" Diamonds grown: "+diamondsGrown+". "+selected.fact;
+  get("result").textContent = "Diamond grown! "+observations[2]+" Diamonds grown: "+diamondsGrown+". "+selected.fact;
   pumpButton.textContent = "Grow another";
   const other = worlds.find(world => world!==selected);
   const compared = records.get(other.id).has(2);
